@@ -1,9 +1,9 @@
 FROM python:3.12-slim
 
-# System deps. tmux is required by Cookbook for background downloads/serves.
-# openssh-client is required for Cookbook remote server tests, setup, probes,
+# System deps. tmux is required by Model Catalog for background downloads/serves.
+# openssh-client is required for Model Catalog remote server tests, setup, probes,
 # downloads, and serves from Docker installs.
-# git/cmake are required when Cookbook builds llama.cpp on first llama.cpp
+# git/cmake are required when Model Catalog builds llama.cpp on first llama.cpp
 # launch inside Docker.
 # nodejs/npm provide npx for the optional built-in Browser MCP server.
 # gosu lets the entrypoint drop privileges cleanly so signals still reach

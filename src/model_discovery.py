@@ -194,7 +194,7 @@ class ModelDiscovery:
 
         logger.info(f"Scanning {len(hosts)} hosts for models: {hosts}")
 
-        # Well-known ports: 8000-8020 (vLLM, llama.cpp, SGLang, Cookbook),
+        # Well-known ports: 8000-8020 (vLLM, llama.cpp, SGLang, Model Catalog),
         # 1234 (LM Studio), 11434 (Ollama), 11435 for APFEL as its default port is
         # occupied by Ollama. The env vars can add more ports which will be merged in.
         ports = list(range(8000, 8021)) + [1234, 11434, 11435]

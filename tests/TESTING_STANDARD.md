@@ -1,8 +1,8 @@
-# Odysseus Testing Standard & Taxonomy
+# Misti Testing Standard & Taxonomy
 
 ## Purpose
 
-This document defines *how we write and refactor tests* in Odysseus. It is the
+This document defines *how we write and refactor tests* in Misti. It is the
 standard that the incremental test-suite refactor (issue #2523) works toward,
 and it applies to both human contributors and coding agents.
 
@@ -67,7 +67,7 @@ standard.
 | **LLM / provider** | Provider response parsing, streaming, sanitize, reasoning fallback | `test_llm_core_*`, `test_anthropic_response_parse.py` | `tests/services/` |
 | **Session / history / DB** | Session lifecycle, history, schema, ownership at the data layer | `test_session_*`, `test_sqlite_foreign_keys.py` | `tests/services/` or `tests/unit/` |
 | **Security / owner-scope / regression** | Owner isolation, auth, SSRF, path confinement, XSS, prompt injection, pinned regressions | `*_owner_scope.py`, `test_security_regressions.py`, `test_*ssrf*`, `test_*confinement*` | `tests/security/` |
-| **Cookbook / bootstrap** | Model serve lifecycle, dependency completion | `test_cookbook_*` | `tests/services/` |
+| **Model Catalog / bootstrap** | Model serve lifecycle, dependency completion | `test_cookbook_*` | `tests/services/` |
 | **Scheduler / background** | Cron computation, background jobs, delivery | `test_compute_next_run_*`, `test_bg_*`, `test_task_scheduler_*` | `tests/services/` |
 | **Import / module isolation** | The isolation helpers themselves and their guarantees | `test_helpers_import_state.py` | `tests/unit/` |
 

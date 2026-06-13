@@ -2,7 +2,7 @@
 # check-docker-gpu.sh — Diagnostic and optional setup helper for NVIDIA Docker GPU access.
 #
 # Default mode is READ-ONLY — does not install packages, modify config, or restart Docker.
-# The Odysseus app never calls this script automatically.
+# The Misti app never calls this script automatically.
 #
 # USAGE
 #   scripts/check-docker-gpu.sh                              # read-only diagnostics (default)
@@ -93,7 +93,7 @@ Examples:
   # Full assisted setup without prompts (automated/CI use):
   scripts/check-docker-gpu.sh --install-nvidia-toolkit --enable-nvidia-overlay --yes
 
-After a successful setup, start Odysseus:
+After a successful setup, start Misti:
   docker compose up -d --build
 
 Full guide: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
@@ -243,13 +243,13 @@ _check_gpu_passthrough() {
         _GPU_PASSTHROUGH_OK=1
         _pass "GPU passthrough is working — the NVIDIA compose overlay should work."
         _info "Passthrough means Docker can see your GPU. It does NOT guarantee"
-        _info "llama.cpp will use CUDA. If Cookbook logs show:"
+        _info "llama.cpp will use CUDA. If Model Catalog logs show:"
         _info "  'Unable to find cudart library'"
         _info "  'Could NOT find CUDAToolkit' / 'CUDA Toolkit not found'"
         _info "  tensors or layers assigned to CPU"
-        _info "that is a Cookbook/llama.cpp CUDA build or runtime issue, not a"
+        _info "that is a Model Catalog/llama.cpp CUDA build or runtime issue, not a"
         _info "passthrough failure. Re-install the serve engine via"
-        _info "Cookbook -> Dependencies to get a CUDA-enabled build."
+        _info "Model Catalog -> Dependencies to get a CUDA-enabled build."
         if [ "${OPT_ENABLE_OVERLAY}" -eq 0 ]; then
             _info "Enable the overlay in .env with:"
             _info "  scripts/check-docker-gpu.sh --enable-nvidia-overlay"
@@ -272,7 +272,7 @@ _check_gpu_passthrough() {
         echo
         echo "  Then re-run this script to confirm."
         echo
-        _warn "Without GPU passthrough, Cookbook will detect the iGPU, another card, or"
+        _warn "Without GPU passthrough, Model Catalog will detect the iGPU, another card, or"
         _warn "CPU instead of your NVIDIA GPU — model recommendations will use the wrong VRAM."
         _info "Run with --print-install-commands to see OS-specific commands."
         _info "Run with --install-nvidia-toolkit to install on Ubuntu/Debian."
@@ -327,7 +327,7 @@ _enable_nvidia_overlay() {
     if echo "${_current_cf}" | grep -qF "${_overlay_fragment}"; then
         _pass "COMPOSE_FILE already includes the NVIDIA overlay — nothing to change."
         echo
-        _info "Start or restart Odysseus to apply:"
+        _info "Start or restart Misti to apply:"
         _info "  docker compose up -d --build"
         return 0
     fi
@@ -366,7 +366,7 @@ _enable_nvidia_overlay() {
 
     _pass "COMPOSE_FILE set to: ${_new_cf}"
     echo
-    _info "Start or restart Odysseus with the NVIDIA overlay:"
+    _info "Start or restart Misti with the NVIDIA overlay:"
     _info "  docker compose up -d --build"
     echo
     _info "To undo, restore the backup:"
@@ -376,7 +376,7 @@ _enable_nvidia_overlay() {
 # ─── mode: default read-only diagnostic ──────────────────────────────────────
 
 _mode_check() {
-    echo "=== Odysseus Docker GPU diagnostic ==="
+    echo "=== Misti Docker GPU diagnostic ==="
     echo
     _check_nvidia_smi
     _check_docker || { echo "=== Results: ${PASS} passed, ${FAIL} failed ==="; return 1; }
@@ -385,7 +385,7 @@ _mode_check() {
     if [ "${OPT_ENABLE_OVERLAY}" -eq 1 ]; then
         if [ "${_GPU_PASSTHROUGH_OK}" -eq 0 ]; then
             # Hard gate: broken passthrough blocks .env edits regardless of --yes.
-            # Writing COMPOSE_FILE before passthrough works causes Odysseus to fail
+            # Writing COMPOSE_FILE before passthrough works causes Misti to fail
             # at startup, so this is not a prompt — it is a stop.
             _fail "GPU passthrough is not working — .env will not be modified."
             _info "Fix passthrough first, then re-run with --enable-nvidia-overlay:"

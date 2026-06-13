@@ -120,7 +120,7 @@ try { (function () {
           </svg>
           <span class="hwfit-schedule-title-text">Schedule serve: <strong>${esc(cfg.title)}</strong></span>
           <span class="hwfit-schedule-title-spacer"></span>
-          <label class="hwfit-schedule-mirror-toggle" title="Also create a calendar event on the Cookbook calendar">
+          <label class="hwfit-schedule-mirror-toggle" title="Also create a calendar event on the Model Catalog calendar">
             <span class="hwfit-schedule-mirror-label">Create event in calendar</span>
             <span class="admin-switch hwfit-schedule-mirror-switch">
               <input type="checkbox" class="hwfit-sched-calendar-mirror" />
@@ -288,7 +288,7 @@ try { (function () {
           return;
         }
         if (mirrorToCalendar) {
-          // Mirror onto a dedicated "Cookbook" calendar so the user can
+          // Mirror onto a dedicated "Model Catalog" calendar so the user can
           // toggle the whole set on/off as a unit in the calendar UI.
           // Best-effort: if anything here fails, we still consider the
           // task creation a success (the task itself works regardless).
@@ -297,7 +297,7 @@ try { (function () {
             const calsBody = calsRes.ok ? await calsRes.json() : {};
             let cookbookCal = (calsBody.calendars || []).find(c => (c.name || "").toLowerCase() === "cookbook");
             if (!cookbookCal) {
-              const mk = await fetch("/api/calendar/calendars?name=Cookbook&color=%233b82f6", {
+              const mk = await fetch("/api/calendar/calendars?name=Model Catalog&color=%233b82f6", {
                 method: "POST", credentials: "same-origin",
               });
               if (mk.ok) {
@@ -318,7 +318,7 @@ try { (function () {
               dtstart: new Date().toISOString(),
               dtend: new Date(Date.now() + dur * 60 * 1000).toISOString(),
               all_day: false,
-              description: `Auto-mirrored from Cookbook schedule task ${data.id || ""}.\n`
+              description: `Auto-mirrored from Model Catalog schedule task ${data.id || ""}.\n`
                 + `Edit/delete the task in the Tasks tab — this event will follow.\n`
                 + `cookbook_task_id: ${data.id || ""}`,
               rrule: weekdaysOnly

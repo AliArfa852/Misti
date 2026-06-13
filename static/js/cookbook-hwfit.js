@@ -1566,7 +1566,7 @@ export function _hwfitInit() {
     // empty (see above), which made the rebuilt list temporarily miss the
     // selected server. The old code then "fell back" to the first remote server
     // and persisted it, silently flipping the active host even though the
-    // dropdown still showed odysseus. The user's selection must only change via
+    // dropdown still showed misti. The user's selection must only change via
     // an explicit dropdown pick. Here we just refresh env/path if we can match
     // the current host; otherwise leave remoteHost untouched.
     const sel = _serverByVal(_envState.remoteServerKey || _envState.remoteHost);
@@ -1739,7 +1739,7 @@ export function _hwfitInit() {
           b.classList.toggle('active', on);
           // Keep the "default" label after the icon (don't overwrite it).
           b.innerHTML = (on ? _MODELDIR_CHECK_ON : _MODELDIR_CHECK_OFF) + '<span class="cookbook-srv-default-label">default</span>';
-          b.title = on ? 'Default server — Cookbook opens here' : 'Make this the default server';
+          b.title = on ? 'Default server — Model Catalog opens here' : 'Make this the default server';
         });
         // Apply immediately so the dropdowns reflect it without reopening
         // (inline — _applyServerSelection lives in cookbook.js and isn't imported here).

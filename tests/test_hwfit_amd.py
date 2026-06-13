@@ -1,4 +1,4 @@
-"""AMD ROCm support for Cookbook hardware-fit.
+"""AMD ROCm support for Model Catalog hardware-fit.
 
 Consumer AMD Radeon (RDNA: gfx10/11/12) can realistically only serve GGUF via
 llama.cpp — vLLM/SGLang on ROCm are validated for datacenter Instinct (CDNA,

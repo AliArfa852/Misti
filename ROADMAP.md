@@ -1,6 +1,6 @@
 # Roadmap / Help Wanted
 
-Odysseus is on a voyage, but not home yet. It works great for me (lol), but this ship is moving fast and feedback/help would be appreciated! (I don't know what I'm doing, help).
+Misti is on a voyage, but not home yet. It works great for me (lol), but this ship is moving fast and feedback/help would be appreciated! (I don't know what I'm doing, help).
 
 If you see weird CSS, strange layout behavior, or a suspiciously murky corner of
 the codebase, you are probably right to stay away.
@@ -13,19 +13,19 @@ the codebase, you are probably right to stay away.
 
 - Integration audit: do integrations even work? Confirm what works, what needs setup docs, and what should be removed or hidden. 
 - Self-host troubleshooting cookbook. Document the weird 30-second fixes that otherwise become 30-minute searches: Dovecot cleartext auth for local stacks, ntfy Android Instant Delivery for non-ntfy.sh servers, clipboard limits on plain-HTTP Tailscale URLs, Radicale collection URLs, and similar traps.
-- Cookbook reliability on other computers. This is probably the area most likely to need work across different machines, GPUs, drivers, shells, and Python environments.
-- Cookbook SGLang support across platforms. Make sure SGLang setup/serve works
+- Model Catalog reliability on other computers. This is probably the area most likely to need work across different machines, GPUs, drivers, shells, and Python environments.
+- Model Catalog SGLang support across platforms. Make sure SGLang setup/serve works
   predictably on Linux, Windows/WSL, macOS where possible, Docker, and common
   NVIDIA/AMD hardware paths.
 - Deep Research model presets by hardware. Recommend approved model/parameter
   profiles for small, medium, and large local setups so people with different
   hardware can use Deep Research without guessing. Surface this either in Deep
-  Research settings or as a Cookbook scan/dropdown suggestion.
-- Cookbook model scan/download ranking. Prioritize newer architectures and
+  Research settings or as a Model Catalog scan/dropdown suggestion.
+- Model Catalog model scan/download ranking. Prioritize newer architectures and
   better hardware-fit models instead of scoring everything almost the same.
   Ranking should account for architecture age, quant format, VRAM/RAM fit,
   backend support, vision/mmproj requirements, and likely serve reliability.
-- Cookbook error feedback and logging. Failed downloads, dependency installs,
+- Model Catalog error feedback and logging. Failed downloads, dependency installs,
   preflights, and serve jobs should show the actual command/output/error in the
   UI, with copyable logs and clear next steps instead of just "crashed".
 - Agent prompt/context bloat. Agent mode is too heavy for smaller local models:

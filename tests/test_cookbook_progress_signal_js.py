@@ -1,5 +1,5 @@
 """Regression for issue #1568 — installing a heavy dependency (vllm) in the
-Cookbook crashes in a "stale — restarting" loop.
+Model Catalog crashes in a "stale — restarting" loop.
 
 The download/install watchdog (static/js/cookbookRunning.js) decides a task is
 stalled when its progress signal stays unchanged for STALE_PROGRESS_MS. That

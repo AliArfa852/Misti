@@ -591,7 +591,7 @@ def rank_models(system, use_case=None, limit=50, search=None, sort="score", quan
     for m in models:
         native_q = _native_quant(m)
 
-        # MLX needs the mlx_lm runtime, which Odysseus does not generate serve
+        # MLX needs the mlx_lm runtime, which Misti does not generate serve
         # commands for. Hide it on every backend, including Metal.
         if native_q.startswith("mlx-") or "mlx" in (m.get("name") or "").lower():
             continue
@@ -599,7 +599,7 @@ def rank_models(system, use_case=None, limit=50, search=None, sort="score", quan
         # ROCm support for vLLM/SGLang quantized safetensors is too brittle to
         # recommend blindly in the default scan. Keep AWQ/GPTQ/FP8 discoverable
         # only when the user explicitly picks that format from the quant filter;
-        # otherwise prefer GGUF/Q* entries that Odysseus can route through
+        # otherwise prefer GGUF/Q* entries that Misti can route through
         # llama.cpp/Ollama without pretending "fits VRAM" means "servable".
         if rocm and is_prequantized(m) and not filter_native:
             continue
@@ -609,15 +609,15 @@ def rank_models(system, use_case=None, limit=50, search=None, sort="score", quan
         # a model is Metal-servable ONLY if it ships a real GGUF. Drop everything
         # else — raw safetensors repos (which the catalog still tags with a
         # default GGUF quant) and vLLM-only AWQ/GPTQ/FP8 builds alike. Without
-        # this the Cookbook recommends models the Mac can't run; on CUDA these
+        # this the Model Catalog recommends models the Mac can't run; on CUDA these
         # stay visible because vLLM serves safetensors directly.
         #
         # Consumer AMD (RDNA) is the same story: GGUF via llama.cpp is the
         # servable path, so a model needs a real GGUF to be recommended.
-        # Otherwise the Cookbook rates vLLM-only AWQ/GPTQ builds "GOOD" on a
+        # Otherwise the Model Catalog rates vLLM-only AWQ/GPTQ builds "GOOD" on a
         # Radeon that can't actually serve them.
         #
-        # Windows is the same: Odysseus only supports llama.cpp on Windows,
+        # Windows is the same: Misti only supports llama.cpp on Windows,
         # which requires GGUF. vLLM/SGLang are explicitly blocked, so AWQ/GPTQ
         # models without a GGUF source are unservable there.
         if (apple_silicon or consumer_amd or is_windows) and not (m.get("is_gguf") or m.get("gguf_sources")):

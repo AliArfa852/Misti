@@ -352,7 +352,7 @@ class ModelEndpoint(TimestampMixin, Base):
     model_refresh_interval = Column(Integer, nullable=True, default=None)
     model_refresh_timeout = Column(Integer, nullable=True, default=None)
     # Whether models on this endpoint accept OpenAI-style function
-    # schemas + emit `tool_calls`. Auto-detected at Cookbook auto-
+    # schemas + emit `tool_calls`. Auto-detected at Model Catalog auto-
     # register time from `--enable-auto-tool-choice` in the serve cmd;
     # can be toggled per-endpoint in the UI. NULL = unknown, falls
     # back to the model-name keyword heuristic in agent_loop.py.
@@ -1812,8 +1812,8 @@ def _migrate_chat_messages_fts():
     try:
         conn = sqlite3.connect(db_path)
         try:
-            conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS temp._odysseus_fts5_probe USING fts5(content)")
-            conn.execute("DROP TABLE IF EXISTS temp._odysseus_fts5_probe")
+            conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS temp._misti_fts5_probe USING fts5(content)")
+            conn.execute("DROP TABLE IF EXISTS temp._misti_fts5_probe")
         except Exception as e:
             logging.getLogger(__name__).warning(f"chat_messages FTS migration skipped; FTS5 unavailable: {e}")
             return

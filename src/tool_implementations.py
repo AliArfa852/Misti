@@ -1925,9 +1925,9 @@ async def do_manage_calendar(content: str, owner: Optional[str] = None) -> Dict:
         db.close()
 
 
-# ── Cookbook tools ──
+# ── Model Catalog tools ──
 
-# In-process loopback base for agent tools that call Odysseus's own API
+# In-process loopback base for agent tools that call Misti's own API
 # (cookbook state, model serve, gallery, email, calendar). We ride the
 # per-process internal token so require_admin lets us through. See
 # core/middleware.py. Resolution (override / APP_PORT / 7000) lives in
@@ -1939,7 +1939,7 @@ def _internal_headers(owner: Optional[str] = None) -> Dict[str, str]:
     from core.middleware import INTERNAL_TOOL_HEADER, INTERNAL_TOOL_TOKEN
     headers = {INTERNAL_TOOL_HEADER: INTERNAL_TOOL_TOKEN}
     if owner:
-        headers["X-Odysseus-Owner"] = owner
+        headers["X-Misti-Owner"] = owner
     return headers
 
 
@@ -2004,7 +2004,7 @@ async def _resolve_cookbook_host(name_or_host: str) -> str:
 async def _cookbook_env_for_host(host: str) -> Dict[str, Any]:
     """Resolve env_prefix / gpus / platform / hf_token / ssh_port for a
     given host by looking it up in cookbook_state.env. The user
-    configures these per-host in the Cookbook UI; without them, raw
+    configures these per-host in the Model Catalog UI; without them, raw
     `vllm serve …` fails with 'command not found' because vLLM lives
     inside a venv that has to be sourced first.
 
@@ -2153,7 +2153,7 @@ async def _cookbook_register_task(
     """Append a task entry to cookbook_state.json after the agent
     launches via /api/model/serve or /api/model/download. The route
     spawns tmux but leaves state-writing to the UI; the agent needs to
-    do that here so the task shows up in the Cookbook tab.
+    do that here so the task shows up in the Model Catalog tab.
     Returns True on success, False if the write failed (best-effort)."""
     import httpx
     import time as _time
@@ -2264,7 +2264,7 @@ _APP_API_BLOCKLIST_METHOD_PATH = (
 
 
 async def do_app_api(content: str, owner: Optional[str] = None) -> Dict:
-    """Generic loopback to allowed internal Odysseus API endpoints. Lets the
+    """Generic loopback to allowed internal Misti API endpoints. Lets the
     agent reach the full UI-button surface (cookbook, email, notes,
     calendar, skills, sessions, gallery, research, etc.) without us
     landing a named tool wrapper for every one.
@@ -2348,11 +2348,11 @@ async def do_app_api(content: str, owner: Optional[str] = None) -> Dict:
         if "/api/email/accounts" in path:
             return {"error": "Don't use /api/email/accounts via app_api — it is owner-filtered in tool context and may return empty. Use the `list_email_accounts` email tool, then pass `account` to list_emails/read_email.", "exit_code": 1}
         if "/api/cookbook/packages/install" in path:
-            return {"error": "Don't POST /api/cookbook/packages/install via app_api — package installation is host code execution. Use the dedicated Cookbook dependency UI/flow instead.", "exit_code": 1}
+            return {"error": "Don't POST /api/cookbook/packages/install via app_api — package installation is host code execution. Use the dedicated Model Catalog dependency UI/flow instead.", "exit_code": 1}
         if "/api/cookbook/rebuild-engine" in path:
-            return {"error": "Don't POST /api/cookbook/rebuild-engine via app_api — engine rebuild mutates local or remote host state. Use the dedicated Cookbook UI/flow instead.", "exit_code": 1}
+            return {"error": "Don't POST /api/cookbook/rebuild-engine via app_api — engine rebuild mutates local or remote host state. Use the dedicated Model Catalog UI/flow instead.", "exit_code": 1}
         if "/api/cookbook/kill-pid" in path:
-            return {"error": "Don't POST /api/cookbook/kill-pid via app_api — process signalling is host control. Use the dedicated Cookbook stop/diagnostic flow instead.", "exit_code": 1}
+            return {"error": "Don't POST /api/cookbook/kill-pid via app_api — process signalling is host control. Use the dedicated Model Catalog stop/diagnostic flow instead.", "exit_code": 1}
         if "/api/model/download" in path:
             return {"error": "Don't POST /api/model/download directly — use the `download_model` tool (it resolves the server name, sets the venv env_prefix, and registers the task so it shows in the UI).", "exit_code": 1}
         if "/api/model/serve" in path:
@@ -2428,7 +2428,7 @@ _MODEL_PROCESS_PATTERNS = [
 
 
 def _cookbook_apply_retry_suggestion(cmd: str, suggestion: Dict[str, Any]) -> str:
-    """Apply a structured Cookbook diagnosis suggestion to a serve command."""
+    """Apply a structured Model Catalog diagnosis suggestion to a serve command."""
     if not cmd or not suggestion:
         return cmd
     op = suggestion.get("op")
@@ -2689,7 +2689,7 @@ async def do_list_served_models(content: str, owner: Optional[str] = None) -> Di
     import asyncio
     import httpx
 
-    # Cookbook-tracked tasks (best-effort; don't fail the whole call if
+    # Model Catalog-tracked tasks (best-effort; don't fail the whole call if
     # this is unreachable).
     cookbook_tasks: List[Dict[str, Any]] = []
     try:
@@ -2775,7 +2775,7 @@ async def do_list_served_models(content: str, owner: Optional[str] = None) -> Di
                 # Prefer a window around a Python traceback if one exists,
                 # falling back to the last 30 lines. The previous 6-line
                 # tail showed only the post-crash bash prompt / neofetch
-                # banner ("Locale: C / Ubuntu_Odysseus ❯") — useless for
+                # banner ("Locale: C / Ubuntu_Misti ❯") — useless for
                 # diagnosis. The traceback we want is usually 50-200 lines
                 # earlier in the buffer.
                 _tail_lines = tail.splitlines()
@@ -2937,7 +2937,7 @@ async def do_tail_serve_output(content: str, owner: Optional[str] = None) -> Dic
                     if not sport:
                         sport = t.get("sshPort") or ""
                     break
-    # Prefer the persisted /tmp/odysseus-tmux/SESSION.log file over the
+    # Prefer the persisted /tmp/misti-tmux/SESSION.log file over the
     # live tmux pane. The pane is what the user would see scrolling on
     # their screen — including the post-crash neofetch banner and the
     # idle bash prompt that overwrites the actual traceback the moment
@@ -2945,7 +2945,7 @@ async def do_tail_serve_output(content: str, owner: Optional[str] = None) -> Dic
     # process and survives the crash unchanged. We only fall back to
     # the pane when the log file doesn't exist (older sessions launched
     # before the tmux+tee wrapper was added).
-    log_path = f"/tmp/odysseus-tmux/{session_id}.log"
+    log_path = f"/tmp/misti-tmux/{session_id}.log"
     pane_inner = f"tmux capture-pane -t {shlex.quote(session_id)} -p -S -{tail} 2>/dev/null"
     file_inner = f"tail -n {tail} {shlex.quote(log_path)} 2>/dev/null"
     inner = (
@@ -3094,7 +3094,7 @@ async def do_search_hf_models(content: str, owner: Optional[str] = None) -> Dict
 
 async def do_adopt_served_model(content: str, owner: Optional[str] = None) -> Dict:
     """Register an externally-launched model server (bash + tmux + ssh, or
-    anything else) into the Cookbook so it appears in list_served_models,
+    anything else) into the Model Catalog so it appears in list_served_models,
     can be stopped via stop_served_model, and is added to the user's
     endpoint list for chat. Use this when a model was started outside
     the cookbook's serve flow but you want first-class tracking.
@@ -3282,7 +3282,7 @@ async def do_list_serve_presets(content: str, owner: Optional[str] = None) -> Di
     presets = state.get("presets") or []
     if not presets:
         return {
-            "output": "No serve presets saved. Tell the user to save one from the Cookbook UI first, or use serve_model with explicit repo_id + cmd + host.",
+            "output": "No serve presets saved. Tell the user to save one from the Model Catalog UI first, or use serve_model with explicit repo_id + cmd + host.",
             "presets": [],
             "exit_code": 0,
         }
@@ -3393,7 +3393,7 @@ async def do_serve_preset(content: str, owner: Optional[str] = None) -> Dict:
 async def do_list_cached_models(content: str, owner: Optional[str] = None) -> Dict:
     """List models already cached locally and/or on remote hosts.
 
-    With no `host` arg, scans EVERY configured Cookbook server (and local)
+    With no `host` arg, scans EVERY configured Model Catalog server (and local)
     and aggregates — so the agent sees the full inventory in one call
     instead of having to query each server individually.
     """
@@ -3512,7 +3512,7 @@ async def do_list_cached_models(content: str, owner: Optional[str] = None) -> Di
         if not models:
             # Cache scans can miss models downloaded into the HF default cache
             # when the server has no explicit model_dir configured. Surface
-            # completed Cookbook download tasks so the agent doesn't conclude
+            # completed Model Catalog download tasks so the agent doesn't conclude
             # a model is absent and re-download it.
             downloaded = []
             try:
@@ -3534,8 +3534,8 @@ async def do_list_cached_models(content: str, owner: Optional[str] = None) -> Di
                 downloaded = []
             host_str = f" on {raw_host}" if raw_host else ""
             if downloaded:
-                lines = [f"No cache paths were detected{host_str}, but Cookbook has completed download task(s):"]
-                lines.extend(f"- {repo} — downloaded via Cookbook task" for repo in downloaded)
+                lines = [f"No cache paths were detected{host_str}, but Model Catalog has completed download task(s):"]
+                lines.extend(f"- {repo} — downloaded via Model Catalog task" for repo in downloaded)
                 return {"output": "\n".join(lines), "models": [{"repo_id": repo, "source": "cookbook_task"} for repo in downloaded], "exit_code": 0}
             return {"output": f"No cached models found{host_str}.", "exit_code": 0}
         # Multi-host scan: group by host so the agent sees inventory per server.

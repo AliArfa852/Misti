@@ -569,7 +569,7 @@ async def test_app_api_endpoint_discovery_hides_cookbook_host_control_routes(mon
         def json(self):
             return {
                 "paths": {
-                    "/api/cookbook/packages": {"get": {"summary": "List Cookbook Packages"}},
+                    "/api/cookbook/packages": {"get": {"summary": "List Model Catalog Packages"}},
                     "/api/cookbook/packages/install": {"post": {"summary": "Install Package"}},
                     "/api/cookbook/rebuild-engine": {"post": {"summary": "Rebuild Engine"}},
                     "/api/cookbook/kill-pid": {"post": {"summary": "Kill Process"}},

@@ -1,7 +1,7 @@
-"""Manual hardware simulator backend handling (Cookbook "what if I had…").
+"""Manual hardware simulator backend handling (Model Catalog "what if I had…").
 
 `_apply_manual_hardware` replaces detected hardware with a user-described box so
-the Cookbook can rank models against hardware you don't have yet. These pin that
+the Model Catalog can rank models against hardware you don't have yet. These pin that
 the accepted backends stay in lock-step with what services.hwfit.fit can rank —
 notably that "metal" is honoured (Apple Silicon is GGUF-only via llama.cpp /
 Ollama) instead of being silently coerced to CUDA.

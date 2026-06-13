@@ -1,4 +1,4 @@
-"""Cookbook serve lifecycle: kills scheduler-owned serves whose end-of-
+"""Model Catalog serve lifecycle: kills scheduler-owned serves whose end-of-
 window has passed.
 
 Pairs with action_cookbook_serve in builtin_actions.py — that action

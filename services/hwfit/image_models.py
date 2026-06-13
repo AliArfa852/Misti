@@ -1,4 +1,4 @@
-"""Image generation model registry and VRAM fitting for Cookbook."""
+"""Image generation model registry and VRAM fitting for Model Catalog."""
 
 # Curated registry of image generation models supported by diffusers.
 # ONLY verified HuggingFace repo IDs.

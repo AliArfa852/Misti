@@ -14,6 +14,64 @@ from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
+# ── Usage limits ──────────────────────────────────────────────────────────
+# Optional cost guardrail for API-backed models. Set MISTI_DAILY_REQUEST_LIMIT
+# to a positive integer to cap the number of upstream LLM requests per UTC day.
+# 0 or unset = unlimited. The counter is in-process and resets at UTC midnight.
+import os as _os
+import datetime as _dt
+
+_USAGE_LOCK = threading.Lock()
+_USAGE_DAY = None
+_USAGE_COUNT = 0
+
+
+def _daily_request_limit() -> int:
+    try:
+        return max(0, int(_os.environ.get("MISTI_DAILY_REQUEST_LIMIT", "0") or "0"))
+    except (TypeError, ValueError):
+        return 0
+
+
+def usage_status() -> Dict:
+    """Current daily usage snapshot for surfacing in the UI / logs."""
+    limit = _daily_request_limit()
+    today = _dt.datetime.utcnow().date()
+    used = _USAGE_COUNT if _USAGE_DAY == today else 0
+    return {
+        "limit": limit,
+        "used": used,
+        "remaining": (max(0, limit - used) if limit > 0 else None),
+        "enabled": limit > 0,
+    }
+
+
+def check_request_limit() -> Optional[str]:
+    """Increment the daily request counter and enforce the configured limit.
+
+    Returns an error message string when the limit is exceeded (caller should
+    surface it and abort the call); returns None when the request is allowed.
+    Disabled (always allows) when MISTI_DAILY_REQUEST_LIMIT <= 0.
+    """
+    limit = _daily_request_limit()
+    if limit <= 0:
+        return None
+    global _USAGE_DAY, _USAGE_COUNT
+    today = _dt.datetime.utcnow().date()
+    with _USAGE_LOCK:
+        if _USAGE_DAY != today:
+            _USAGE_DAY = today
+            _USAGE_COUNT = 0
+        if _USAGE_COUNT >= limit:
+            return (
+                f"Daily request limit reached ({limit} requests for today). "
+                f"Raise or disable it by setting MISTI_DAILY_REQUEST_LIMIT "
+                f"(0 = unlimited) and restarting."
+            )
+        _USAGE_COUNT += 1
+    return None
+# ───────────────────────────────────────────────────────────────────────────
+
 class LLMConfig:
     """Configuration constants for LLM operations."""
     DEFAULT_TIMEOUT = 30
@@ -322,9 +380,9 @@ def _normalize_ollama_url(url: str) -> str:
 
 
 def _ollama_normalize_tool_messages(messages: List[Dict]) -> List[Dict]:
-    """Adapt Odysseus' canonical OpenAI-style messages to native Ollama /api/chat.
+    """Adapt Misti' canonical OpenAI-style messages to native Ollama /api/chat.
 
-    Odysseus carries assistant tool calls in the OpenAI shape, where
+    Misti carries assistant tool calls in the OpenAI shape, where
     `function.arguments` is a JSON *string*. Native Ollama expects it to be a
     JSON *object*; given the string it fails the whole request with HTTP 400
     "Value looks like object, but can't find closing '}' symbol", which aborts
@@ -485,7 +543,7 @@ def _apply_local_cache_affinity(payload: Dict, url: str, session_id: Optional[st
     slots via LRU when no stable identifier is present ("session_id=<empty>
     server-selected (LCP/LRU)"), which means consecutive turns of the same
     chat can land on different slots and lose their cached prefix entirely.
-    Sending a stable ``session_id`` (derived from the Odysseus session) lets
+    Sending a stable ``session_id`` (derived from the Misti session) lets
     the server keep routing the same conversation to the same slot, and
     ``cache_prompt: true`` asks it to retain/reuse the prefix it already has.
 
@@ -507,8 +565,8 @@ def _provider_headers(provider: str, headers: Optional[Dict] = None) -> Dict[str
     if isinstance(headers, dict):
         h.update(headers)
     if provider == "openrouter":
-        h.setdefault("HTTP-Referer", "https://github.com/pewdiepie-archdaemon/odysseus")
-        h.setdefault("X-OpenRouter-Title", "Odysseus")
+        h.setdefault("HTTP-Referer", "https://github.com/aliarfa852/misti")
+        h.setdefault("X-OpenRouter-Title", "Misti")
     if provider == "copilot":
         # Ensure the Copilot-required headers are present even when the caller
         # didn't pass pre-built headers (e.g. model listing). build_headers()
@@ -893,7 +951,7 @@ def _as_content_blocks(content) -> List[Dict]:
 
 
 def _sanitize_llm_messages(messages: List[Dict]) -> List[Dict]:
-    """Strip Odysseus-only metadata before sending messages to providers.
+    """Strip Misti-only metadata before sending messages to providers.
 
     Per the OpenAI chat format: user/system messages must have content; a tool
     message needs content + tool_call_id; an assistant message may carry content,
@@ -1185,6 +1243,9 @@ def llm_call(url: str, model: str, messages: List[Dict], temperature: float = LL
              max_tokens: int = LLMConfig.DEFAULT_MAX_TOKENS, headers: Optional[Dict] = None, 
              timeout: int = LLMConfig.DEFAULT_TIMEOUT, prompt_type: Optional[str] = None) -> str:
     """Synchronous LLM call with optional prompt type enhancement."""
+    _limit_err = check_request_limit()
+    if _limit_err:
+        raise HTTPException(429, _limit_err)
     h = _provider_headers(_detect_provider(url))
     # Tolerate headers that arrive as a JSON string (some sessions stored them
     # double-encoded) — otherwise h.update() throws "dictionary update sequence
@@ -1344,6 +1405,9 @@ async def llm_call_async(
     session_id: Optional[str] = None,
 ) -> str:
     """Asynchronous LLM call using httpx with connection pooling, timeout, retry logic, and performance logging."""
+    _limit_err = check_request_limit()
+    if _limit_err:
+        raise HTTPException(429, _limit_err)
     provider = _detect_provider(url)
     messages_copy = _sanitize_llm_messages(messages)
 
@@ -1508,6 +1572,11 @@ async def stream_llm(url: str, model: str, messages: List[Dict], temperature: fl
       - event: error                       — errors
       - data: [DONE]                       — end of stream
     """
+    _limit_err = check_request_limit()
+    if _limit_err:
+        yield f'event: error\ndata: {json.dumps({"error": _limit_err, "status": 429})}\n\n'
+        yield 'data: [DONE]\n\n'
+        return
     provider = _detect_provider(url)
     messages_copy = _sanitize_llm_messages(messages)
 

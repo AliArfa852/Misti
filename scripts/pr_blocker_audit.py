@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only pull request overlap audit helper.
 
-This script intentionally does not import the Odysseus application package.
+This script intentionally does not import the Misti application package.
 It only reads local JSON input or invokes read-only `gh` list/API commands.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ AREA_RULES = [
         ("agent", "tool", "function_call", "mcp", "shell"),
         ("agent", "tool", "function", "mcp"),
     ),
-    ("Cookbook / runners", ("cookbook", "runner", "preset"), ("cookbook", "runner", "preset")),
+    ("Model Catalog / runners", ("cookbook", "runner", "preset"), ("cookbook", "runner", "preset")),
     ("Email / CalDAV", ("mail", "email", "imap", "caldav", "calendar"), ("email", "mail", "caldav", "calendar")),
     (
         "Documents / uploads",

@@ -2,7 +2,7 @@
 
 Gemma 4 thinking models need the `<|think|>` control token in the system
 instruction, while the generation prompt should start the model turn with the
-thought channel. Cookbook serve commands should supply that template for
+thought channel. Model Catalog serve commands should supply that template for
 OpenAI-compatible servers instead of relying on a generic chat template that
 cannot toggle thinking mode.
 """

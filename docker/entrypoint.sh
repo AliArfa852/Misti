@@ -16,12 +16,12 @@ PGID="${PGID:-1000}"
 
 # Reuse an existing matching group/user if the host's UID/GID already
 # corresponds to one in /etc/passwd (e.g. when the image is rebuilt
-# and "odysseus" already exists at the same id). Otherwise create.
+# and "misti" already exists at the same id). Otherwise create.
 if ! getent group "$PGID" >/dev/null 2>&1; then
-    groupadd -g "$PGID" odysseus
+    groupadd -g "$PGID" misti
 fi
 if ! getent passwd "$PUID" >/dev/null 2>&1; then
-    useradd -u "$PUID" -g "$PGID" -M -s /bin/sh -d /app odysseus
+    useradd -u "$PUID" -g "$PGID" -M -s /bin/sh -d /app misti
 fi
 
 # Repair ownership on every writable path the app touches at runtime.
@@ -46,7 +46,7 @@ for dir in /app /app/data /app/logs; do
     fi
 done
 
-# Cookbook installs vllm/etc. via `pip install --user`, which pulls
+# Model Catalog installs vllm/etc. via `pip install --user`, which pulls
 # nvidia-cuda-* wheels into /app/.local but does not set CUDA_HOME or
 # symlink /usr/local/cuda. vllm 0.22+ then crashes during engine init
 # when FlashInfer tries to JIT a sampler kernel ("Could not find nvcc",
@@ -76,7 +76,7 @@ done
 # nvcc" even when the GPU itself is fully visible to the container.
 export VLLM_USE_FLASHINFER_SAMPLER="${VLLM_USE_FLASHINFER_SAMPLER:-0}"
 
-# Make Cookbook-installed Python CLIs visible after `pip install --user`.
+# Make Model Catalog-installed Python CLIs visible after `pip install --user`.
 # vLLM and helper scripts land here because /app is the non-root user's HOME.
 export PATH="/app/.local/bin:$PATH"
 

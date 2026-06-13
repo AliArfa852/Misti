@@ -146,7 +146,7 @@ def _detect_nvidia():
     if not gpus:
         if unified:
             # Unified-memory CUDA box: report the GPU backed by system RAM so the
-            # Cookbook recommends models and serving works. The pool is shared
+            # Model Catalog recommends models and serving works. The pool is shared
             # (not per-GPU discrete VRAM), so report the RAM total once.
             ram_gb = round(_get_ram_gb(), 1)
             gpus = [{"index": g["index"], "name": g["name"], "vram_gb": ram_gb} for g in unified]
@@ -300,7 +300,7 @@ def _detect_apple_silicon():
 
     Macs have no discrete VRAM — the GPU shares the system's unified memory.
     We report a fraction of total RAM as the usable GPU budget (matching macOS's
-    default Metal working-set limit) so the Cookbook recommends models that
+    default Metal working-set limit) so the Model Catalog recommends models that
     actually run on the GPU instead of classifying the machine as CPU-only.
 
     backend="metal" is what services.hwfit.fit and the serve-command generation

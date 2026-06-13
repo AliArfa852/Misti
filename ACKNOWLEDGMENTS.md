@@ -1,6 +1,6 @@
 # Acknowledgments
 
-Odysseus stands on the shoulders of a lot of open-source work. This file
+Misti stands on the shoulders of a lot of open-source work. This file
 credits the projects whose code, assets, or designs are included in or
 adapted by this repository, and notes their licenses.
 
@@ -25,14 +25,14 @@ The full license texts are kept in [`licenses/`](licenses/).
   opencode authors. **MIT License.** Adapted for agent-loop / tool-execution
   patterns and UI concepts.
 - **[llmfit](https://github.com/AlexsJones/llmfit)** by **Alex Jones** — the
-  engine behind the Cookbook's model download / serve / "What Fits?" feature.
+  engine behind the Model Catalog's model download / serve / "What Fits?" feature.
   Copyright © Alex Jones. **MIT License.** Adapted in `services/hwfit/`
   (hardware detection, quant-aware fit scoring, model catalog),
   `routes/cookbook_*.py`, `routes/hwfit_routes.py`, `static/js/cookbook*.js`,
-  and `scripts/odysseus-cookbook`.
+  and `scripts/misti-cookbook`.
 - **[Tongyi DeepResearch](https://github.com/Alibaba-NLP/DeepResearch)** by
   **Alibaba-NLP / Tongyi Lab** — the multi-step deep-research agent pipeline.
-  Copyright © Alibaba-NLP / Tongyi Lab. **Apache-2.0.** Adapted for Odysseus's
+  Copyright © Alibaba-NLP / Tongyi Lab. **Apache-2.0.** Adapted for Misti's
   Deep Research feature (`services/research/`, `src/research_handler.py`,
   `routes/research_routes.py`, `services/search/`). Full text in
   [`licenses/DeepResearch-Apache-2.0.txt`](licenses/DeepResearch-Apache-2.0.txt).
@@ -42,7 +42,7 @@ The full license texts are kept in [`licenses/`](licenses/).
 ## Bundled via Docker Compose
 
 These services are pulled as images by the project's `docker-compose.yml`
-and run alongside Odysseus on `docker compose up`. They are not modified —
+and run alongside Misti on `docker compose up`. They are not modified —
 just composed.
 
 | Service | Image | Purpose | License |
@@ -123,7 +123,7 @@ Core (`requirements.txt`) and optional (`requirements-optional.txt`):
 
 ## Companion services (interoperated with, not bundled)
 
-Odysseus talks to these over the network/API. They are **not** distributed
+Misti talks to these over the network/API. They are **not** distributed
 with this project; their licenses do not bind this codebase, but they deserve
 credit:
 
@@ -131,8 +131,8 @@ credit:
 - [Radicale](https://github.com/Kozea/Radicale) — CardDAV/CalDAV server (GPL-3.0)
 - [Dovecot](https://www.dovecot.org/) — IMAP server
 - [isync / mbsync](https://isync.sourceforge.io/) — IMAP mailbox sync (GPL-2.0)
-- [tmux](https://github.com/tmux/tmux) — terminal multiplexer; Cookbook shells out to it on Linux/macOS for background model downloads and serves (ISC)
-- [OpenSSH](https://www.openssh.com/) (`ssh`, `ssh-keygen`, `ssh-copy-id`) — Cookbook shells out to it to manage remote model servers and provision keys (BSD-style permissive)
+- [tmux](https://github.com/tmux/tmux) — terminal multiplexer; Model Catalog shells out to it on Linux/macOS for background model downloads and serves (ISC)
+- [OpenSSH](https://www.openssh.com/) (`ssh`, `ssh-keygen`, `ssh-copy-id`) — Model Catalog shells out to it to manage remote model servers and provision keys (BSD-style permissive)
 - Model/API providers: Anthropic, OpenAI, Google (Gemini), DuckDuckGo
 
 ---
@@ -152,7 +152,7 @@ concerns from earlier are resolved:
   install it, AGPL's network clause then applies to *that feature* for your
   deployment (Artifex also sells a commercial PyMuPDF license that lifts this).
 - **`caldav`** (Python lib) is **dual-licensed GPL-3.0-or-later OR Apache-2.0**.
-  Odysseus uses it under **Apache-2.0**, which is permissive and MIT-compatible.
+  Misti uses it under **Apache-2.0**, which is permissive and MIT-compatible.
 - **`markitdown`** (Microsoft) is **MIT** and used only as an *optional* dependency for Office/EPUB text
   extraction (`src/markitdown_runtime.py`), lazy-imported with graceful fallback — the MIT core runs without
   it. The cloud `az-doc-intel` extra is deliberately **not** installed, keeping extraction fully local.
@@ -161,7 +161,7 @@ concerns from earlier are resolved:
 
 ## Thanks to
 
-Most of Odysseus's code was written *with* AI models, not just by a human.
+Most of Misti's code was written *with* AI models, not just by a human.
 The project would not exist without them — credit where credit is due:
 
 - **gpt-oss-120b** — the legend that kicked this project off.

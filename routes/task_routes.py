@@ -30,7 +30,7 @@ def _maybe_cascade_calendar_event(task) -> None:
 
       2. FALLBACK — for tasks created before the marker was wired up
          (or when the PATCH to add the marker failed silently), scan
-         the Cookbook calendar for events whose summary equals the
+         the Model Catalog calendar for events whose summary equals the
          task name and delete the matches.
 
     Best-effort throughout: errors are logged but never block the task
@@ -42,7 +42,7 @@ def _maybe_cascade_calendar_event(task) -> None:
     from core.middleware import INTERNAL_TOOL_HEADER, INTERNAL_TOOL_TOKEN
     headers = {INTERNAL_TOOL_HEADER: INTERNAL_TOOL_TOKEN}
     if task.owner:
-        headers["X-Odysseus-Owner"] = task.owner
+        headers["X-Misti-Owner"] = task.owner
 
     # Strategy 1: explicit UID marker in prompt.
     event_uid = ""
@@ -76,13 +76,13 @@ def _maybe_cascade_calendar_event(task) -> None:
         _try_delete(event_uid)
         return
 
-    # Strategy 2: scan the Cookbook calendar for matching summaries.
+    # Strategy 2: scan the Model Catalog calendar for matching summaries.
     # Only runs for tasks missing the marker (old tasks or PATCH failures).
     if not task.name:
         return
     try:
         with httpx.Client(timeout=10) as client:
-            # Find the Cookbook calendar.
+            # Find the Model Catalog calendar.
             cal_r = client.get(f"{internal_api_base()}/api/calendar/calendars", headers=headers)
             if cal_r.status_code >= 400:
                 return

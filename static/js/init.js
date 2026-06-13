@@ -1,7 +1,8 @@
-// Odysseus UI — Initialization Scripts
+// Misti UI — Initialization Scripts
 // ES6 module — extracted from index.html inline scripts
 
 import Storage from './storage.js';
+import { maybeShowOnboarding } from './onboarding.js';
 
 function clearFreshComposerRestore() {
   const msgInput = document.getElementById('message');
@@ -31,10 +32,10 @@ window.addEventListener('pageshow', clearFreshComposerRestore);
     const data = await res.json().catch(() => ({}));
     const liveUser = (data && data.username) || '';
     if (!liveUser) return;
-    const KEY = 'odysseus-auth-user';
+    const KEY = 'misti-auth-user';
     const cachedUser = localStorage.getItem(KEY);
     if (cachedUser && cachedUser !== liveUser) {
-      const _keepKeys = new Set(['odysseus-last-user', KEY]);
+      const _keepKeys = new Set(['misti-last-user', KEY]);
       const toRemove = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
@@ -403,3 +404,6 @@ window.addEventListener('pageshow', clearFreshComposerRestore);
   else window.addEventListener('load', release);
   setTimeout(release, 1200);  // hard fallback — never leave the splash hidden
 })();
+
+// First-time user guide — shows once on first launch.
+maybeShowOnboarding();

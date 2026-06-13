@@ -3153,7 +3153,7 @@ function _openCookbookForDependency(pkgName) {
     // on window for some reason.
     const btn = document.getElementById('tool-cookbook-btn');
     if (btn) btn.click();
-    else if (uiModule) uiModule.showToast(`Open Cookbook to install ${pkgName}`, 6000);
+    else if (uiModule) uiModule.showToast(`Open Model Catalog to install ${pkgName}`, 6000);
     return;
   }
   cookbook.open({ tab: 'Dependencies' });
@@ -3189,7 +3189,7 @@ function _openCookbookForDependency(pkgName) {
   tryHighlight();
 }
 
-// Async check whether `rembg` is installed on the Odysseus server.
+// Async check whether `rembg` is installed on the Misti server.
 // Toggles the "install rembg" notice + the Bg Remove run button. The
 // `/api/cookbook/packages` endpoint is cheap (importlib calls only).
 async function _checkRembgInstalled() {
@@ -3261,7 +3261,7 @@ function _openCookbookForImg2img() {
     tryServe();
     return;
   }
-  if (uiModule) uiModule.showToast('Open Cookbook from the sidebar to serve an img2img model', 6000);
+  if (uiModule) uiModule.showToast('Open Model Catalog from the sidebar to serve an img2img model', 6000);
 }
 
 export function downloadPNG() {
@@ -3282,7 +3282,7 @@ function _saveProject() {
   }
   const project = {
     v: 1,
-    type: 'odysseus-gallery-editor-project',
+    type: 'misti-gallery-editor-project',
     imgWidth: state.imgWidth,
     imgHeight: state.imgHeight,
     activeLayerId: state.activeLayerId,
@@ -3321,7 +3321,7 @@ function _loadProjectPrompt() {
     try {
       const text = await file.text();
       const proj = JSON.parse(text);
-      if (proj.type !== 'odysseus-gallery-editor-project') {
+      if (proj.type !== 'misti-gallery-editor-project') {
         if (uiModule) uiModule.showToast('Not a project file', 5000);
         return;
       }

@@ -1,5 +1,5 @@
 /* ============================================ */
-/* Odysseus UI — Consolidated Stylesheet        */
+/* Misti UI — Consolidated Stylesheet        */
 /* ============================================ */
 
 
@@ -782,7 +782,7 @@ body.bg-pattern-sparkles {
     #tool-gallery-btn.rail-minimized::after,
     #tool-compare-btn.rail-minimized::after,
     #tool-calendar-btn.rail-minimized::after { right: 12px; }
-    /* Cookbook already shows its own running/served-status dot
+    /* Model Catalog already shows its own running/served-status dot
        (#cookbook-notif-dot, toggled with .cookbook-notif-active on the
        button). Don't stack the tabbed-down pulse on top of it — the two
        dots overlap. Suppress the minimized dot while the status dot is up. */
@@ -1213,7 +1213,7 @@ body.bg-pattern-sparkles {
         position: relative;
         top: -1px;
       }
-      /* Cookbook's sidebar status dot carries an inline top:-1px, so override
+      /* Model Catalog's sidebar status dot carries an inline top:-1px, so override
          with the ID + !important to nudge it 2px left / 1px up on mobile. */
       #cookbook-notif-dot {
         left: -1px !important;
@@ -1789,7 +1789,7 @@ body.bg-pattern-sparkles {
       padding-left: max(0px, calc((100% - var(--chat-max)) / 2));
       padding-right: max(12px, calc((100% - var(--chat-max)) / 2 + 12px));
     }
-    /* Sortable Cookbook column headers had no visual cue, so users couldn't tell
+    /* Sortable Model Catalog column headers had no visual cue, so users couldn't tell
        a header was clickable (the Newest sort on the Model column was invisible).
        Show a pointer + hover highlight, and underline the active sort column. */
     .hwfit-header .hwfit-sortable { cursor: pointer; transition: color .12s; }
@@ -4904,8 +4904,8 @@ body.bg-pattern-sparkles {
       backdrop-filter:none;
       pointer-events:none;
     }
-    /* Cookbook always sits above Gallery so the "Serve a model in
-       Cookbook…" flow (and any other "open Cookbook from inside another
+    /* Model Catalog always sits above Gallery so the "Serve a model in
+       Model Catalog…" flow (and any other "open Model Catalog from inside another
        modal") is visible no matter which modal was opened first. */
     #cookbook-modal { z-index: 260; }
     .modal.hidden { display:none; }
@@ -4916,7 +4916,7 @@ body.bg-pattern-sparkles {
        window there; fullscreen / docked states use position:fixed so they
        escape this narrowed overlay and still fill the screen. The
        --sidebar-w / --icon-rail-w vars track collapse state live, so when a
-       window (e.g. Cookbook) hides the sidebar this naturally re-centers.
+       window (e.g. Model Catalog) hides the sidebar this naturally re-centers.
        Desktop only — on mobile these are full-screen sheets. */
     @media (min-width: 769px) {
       #calendar-modal,
@@ -4995,13 +4995,13 @@ body.bg-pattern-sparkles {
     .window-resizing {
       transition:none !important;
     }
-    /* Cookbook's modal-content is var(--bg) (inline) instead of the default
+    /* Model Catalog's modal-content is var(--bg) (inline) instead of the default
        var(--panel), so its sticky header — which defaults to var(--panel) —
        read as a different-coloured band. Match the header to the cookbook
        body so the panel is one uniform colour. */
     #cookbook-modal .modal-header {
       background: var(--bg);
-      /* Cookbook opts out of the sticky header on mobile; the
+      /* Model Catalog opts out of the sticky header on mobile; the
          title bar scrolls away with the content instead of following. */
       position: static;
       top: auto;
@@ -5650,7 +5650,7 @@ body.bg-pattern-sparkles {
     /* (legacy toolbar-toggle styles removed — now using .vis-* classes) */
 
     /* Demo highlight pulse */
-    .odysseus-highlight {
+    .misti-highlight {
       outline: 2px solid var(--accent, var(--red)) !important;
       outline-offset: 1px;
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, var(--red)) 18%, transparent);
@@ -5778,7 +5778,7 @@ body.bg-pattern-sparkles {
     @media (prefers-reduced-motion: reduce) {
       .th-cursor, .th-modal-group, .th-zone { animation: none !important; }
     }
-    .odysseus-hl-label {
+    .misti-hl-label {
       position: absolute;
       top: -22px;
       left: 8px;
@@ -15221,7 +15221,7 @@ body.right-dock-active:not(.email-doc-split-active) .doc-editor-pane {
   }
 }
 
-/* Cookbook's cached-model list: NO inner-scroll cap. Two nested scroll
+/* Model Catalog's cached-model list: NO inner-scroll cap. Two nested scroll
    surfaces (this + the outer .admin-card) trapped the wheel so an expanded
    serve panel couldn't be reached on tall content. Let the outer
    .admin-card (overflow-y:auto) be the single scroll surface. */
@@ -17938,9 +17938,9 @@ body.gallery-selecting .gallery-dl-btn,
 }
 
 
-/* ── Cookbook Tool ── */
+/* ── Model Catalog Tool ── */
 
-/* ── Cookbook ── */
+/* ── Model Catalog ── */
 .cookbook-serve-preset {
   display: flex;
   align-items: center;
@@ -18281,7 +18281,7 @@ body.gallery-selecting .gallery-dl-btn,
   color: var(--color-warning, #f0ad4e);
 }
 
-/* Cookbook notification dot */
+/* Model Catalog notification dot */
 #tool-cookbook-btn {
   position: relative;
 }
@@ -18488,7 +18488,7 @@ body.gallery-selecting .gallery-dl-btn,
   100% { box-shadow: 0 0 0 2px transparent; }
 }
 
-/* Cookbook header "downloading" status label sits 2px too far left
+/* Model Catalog header "downloading" status label sits 2px too far left
    against the rest of the cookbook chrome — nudge it right. */
 #cookbook-bg-status {
   left: 2px;
@@ -21648,7 +21648,7 @@ body.gallery-selecting .gallery-dl-btn,
 
 /* Welcome name — left-to-right wipe with a touch of horizontal stretch.
    Fires on initial render via the .welcome-name rule; restarts on Nobody⇄
-   Odysseus toggle via JS reflow trick. */
+   Misti toggle via JS reflow trick. */
 .welcome-name {
   transform-origin: left center;
   animation: welcome-name-reveal 0.55s cubic-bezier(0.34, 1.32, 0.55, 1) both;
@@ -22574,7 +22574,7 @@ input.settings-select::placeholder { color: color-mix(in srgb, var(--fg) 35%, tr
   text-align: right;
 }
 .settings-fallback-row .settings-select { flex: 1; min-width: 0; }
-/* Cookbook Serve Advanced fold — wraps the rarely-touched tuning rows
+/* Model Catalog Serve Advanced fold — wraps the rarely-touched tuning rows
    (KV/Attention/Swap/Env for vLLM, llama.cpp batch/cache/split, VRAM
    monitor, speculative, extra args). Matches the existing .hwfit-panel-
    advanced look: muted-gray label, no caps, no letter-spacing, no
@@ -22877,7 +22877,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
   font-family: 'Berkeley Mono', 'SF Mono', 'Fira Code', monospace;
 }
 
-/* Cookbook serve param hints */
+/* Model Catalog serve param hints */
 .hwfit-hint {
   display: inline-flex;
   align-items: center;
@@ -22915,7 +22915,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
   font-family: 'Berkeley Mono', 'SF Mono', 'Fira Code', monospace;
 }
 
-/* Cookbook output copy — show only on hover */
+/* Model Catalog output copy — show only on hover */
 .cookbook-output-wrap .cookbook-output-copy {
   opacity: 0;
   transition: opacity 0.1s;
@@ -22992,7 +22992,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
   top: -4px;
 }
 
-/* Cookbook model directory tags */
+/* Model Catalog model directory tags */
 .cookbook-modeldir-tag {
   font-size: 11px;
   padding: 3px 8px;
@@ -23070,7 +23070,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
 }
 .cookbook-modeldir-add:hover { border-color: var(--accent, var(--red)); background: color-mix(in srgb, var(--accent, var(--red)) 10%, transparent); }
 
-/* Cookbook serve optimizations */
+/* Model Catalog serve optimizations */
 .hwfit-serve-opts {
   display: flex;
   align-items: center;
@@ -23116,7 +23116,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
   border-bottom-color: var(--accent, var(--red));
 }
 
-/* Cookbook tab count badge */
+/* Model Catalog tab count badge */
 .cookbook-tab-count {
   display: inline-flex;
   align-items: center;
@@ -25527,7 +25527,7 @@ details.hwfit-serve-advanced > .hwfit-serve-checks:last-of-type {
 }
 .ge-dep-notice .ge-btn { flex-shrink: 0; }
 
-/* Brief highlight on a Cookbook deps row arrived-at via deep-link. */
+/* Brief highlight on a Model Catalog deps row arrived-at via deep-link. */
 .cookbook-pkg-flash { animation: cookbook-pkg-flash 1.4s ease-out; }
 @keyframes cookbook-pkg-flash {
   0%   { background: color-mix(in srgb, var(--accent, var(--red)) 30%, transparent); }
@@ -29177,7 +29177,7 @@ body.doc-find-active mark.doc-find-mark.current {
   border-color: color-mix(in srgb, var(--accent, var(--red)) 45%, transparent);
   color: var(--accent, var(--red));
 }
-/* Cookbook Serve dropdown triggers (the cached-model kebab + the saved-config
+/* Model Catalog Serve dropdown triggers (the cached-model kebab + the saved-config
    arrow) — accent-colored to signal they open a menu, with a filled tint when
    their dropdown is open. Matches the email reader More button pattern. */
 .hwfit-cached-menu-btn,
@@ -35011,16 +35011,16 @@ body.research-panel-view #research-divider { display:none; }
   letter-spacing: -0.03em;
 }
 @media (max-width: 600px) {
-  /* Keep the "Research" title visible on mobile (matches the Cookbook tab
+  /* Keep the "Research" title visible on mobile (matches the Model Catalog tab
      titles, which show on mobile). It used to be hidden here. */
   .research-new-job h2 {
     font-size: 14px;
   }
 }
-/* Match the .admin-card surface used in Cookbook (Download / Serve sections):
+/* Match the .admin-card surface used in Model Catalog (Download / Serve sections):
    var(--panel) bg with var(--border) and rounded corners. */
 .research-new-job {
-  /* Match the Cookbook download block (.admin-card) exactly. */
+  /* Match the Model Catalog download block (.admin-card) exactly. */
   padding: 12px;
   margin-bottom: 10px;
   background: var(--panel);
@@ -35115,7 +35115,7 @@ body.research-panel-view #research-divider { display:none; }
   border-color: color-mix(in srgb, var(--red) 40%, transparent);
   color: var(--red);
 }
-/* Match the Cookbook "Trending models" toggle (a left-aligned memory-toolbar-btn
+/* Match the Model Catalog "Trending models" toggle (a left-aligned memory-toolbar-btn
    with an arrow + label) instead of the old tiny-uppercase borderless text. */
 .research-settings-toggle {
   display:flex; align-items:center; gap:6px;
@@ -35462,7 +35462,7 @@ body.research-panel-view #research-divider { display:none; }
   background:var(--border);
 }
 /* Foldable job sections (Active / Past research) */
-/* Collapsible section styled like the Cookbook download sub-blocks (.cookbook-card):
+/* Collapsible section styled like the Model Catalog download sub-blocks (.cookbook-card):
    clean var(--bg) card, 8px radius, a real 13px/600 title. Chevron on the LEFT,
    then title, count, and a status-color dot on the right (the dot stays visible
    when folded so you get status at a glance). Keeps every modal consistent. */
@@ -35600,7 +35600,7 @@ body.research-panel-view #research-divider { display:none; }
 }
 
 /* Sidebar Deep Research running indicator — text then dot, styled the same
-   as Cookbook's running status (no glow). */
+   as Model Catalog's running status (no glow). */
 .research-sb-running {
   margin-left: auto;
   display: inline-flex;
@@ -35963,7 +35963,7 @@ body.theme-frosted .sidebar-user-bar {
 /* Same problem on tool modals: the sticky .modal-header paints a solid
    var(--panel) bar (so scrolled content doesn't bleed through). Over a
    frosted-glass modal body that solid bar reads as a dark band across the
-   title area (Calendar, Tasks, Cookbook, Memory, Email…). Give the header
+   title area (Calendar, Tasks, Model Catalog, Memory, Email…). Give the header
    its own matching frosted glass — translucent tint + blur — so it stays
    readable while scrolling but blends into the panel instead of a black band. */
 body.theme-frosted .modal-header {
@@ -36363,7 +36363,7 @@ body.theme-frosted .modal {
   line-height: 1.4;
   color: color-mix(in srgb, var(--fg) 45%, transparent);
 }
-/* Cookbook serve panel: Launch + ^ split button pair */
+/* Model Catalog serve panel: Launch + ^ split button pair */
 .hwfit-serve-launch-group {
   display: inline-flex;
   align-items: stretch;

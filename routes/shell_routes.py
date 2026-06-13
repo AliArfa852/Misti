@@ -101,7 +101,7 @@ PTY_SUPPORTED = pty is not None and fcntl is not None and hasattr(os, "setsid")
 
 
 DOCKER_IN_CONTAINER_HINT = (
-    "Not available inside the Odysseus container by design. The image ships no "
+    "Not available inside the Misti container by design. The image ships no "
     "docker CLI and no host socket is mounted. Run Docker-backed launches on a "
     "remote server, where docker is checked over SSH. Mounting /var/run/docker.sock "
     "into the container would grant it host-root access, so only do that if you "
@@ -134,7 +134,7 @@ def _docker_row_status(*, on_remote, in_container, installed, default_hint):
 def _pip_dist_name(pkg: dict) -> str:
     """Distribution name for importlib.metadata lookups.
 
-    The Cookbook package catalog carries both the import name (``name``, e.g.
+    The Model Catalog package catalog carries both the import name (``name``, e.g.
     ``llama_cpp``) and the pip spec (``pip``, e.g. ``llama-cpp-python[server]``).
     The distribution is NOT always the import name with underscores swapped for
     dashes — ``llama_cpp`` ships in the ``llama-cpp-python`` distribution — so
@@ -150,7 +150,7 @@ def _pip_dist_name(pkg: dict) -> str:
 
 
 def _package_installed_from_probe(name: str, probe: dict) -> bool:
-    """Return whether an optional dependency is usable by Cookbook.
+    """Return whether an optional dependency is usable by Model Catalog.
 
     A Python import alone is not enough: namespace packages can be created by a
     same-named directory, and vLLM serving needs the CLI on PATH. Keep this
@@ -222,8 +222,8 @@ def _package_pip_update_status(
 ) -> PackageUpdateStatus:
     """Return whether the Dependencies UI should offer a generic pip update.
 
-    "Installed" means Cookbook can use the dependency. It does not always mean
-    the dependency is a Python package that Cookbook should update with pip:
+    "Installed" means Model Catalog can use the dependency. It does not always mean
+    the dependency is a Python package that Model Catalog should update with pip:
     native llama-server can come from a package manager/source build, and a CLI
     may be on PATH without matching Python package metadata.
     """
@@ -235,7 +235,7 @@ def _package_pip_update_status(
 
     if pkg.get("kind") == "system" or not pkg.get("pip"):
         return PackageUpdateStatus(
-            False, "Update this system dependency outside Odysseus."
+            False, "Update this system dependency outside Misti."
         )
 
     name = pkg.get("name")
@@ -258,7 +258,7 @@ def _package_pip_update_status(
     if name == "vllm" and binaries.get("vllm") and not dists.get("vllm"):
         return PackageUpdateStatus(
             False,
-            "Using a vLLM CLI on PATH without Python package metadata; update it outside Odysseus.",
+            "Using a vLLM CLI on PATH without Python package metadata; update it outside Misti.",
         )
 
     return PackageUpdateStatus(
@@ -269,7 +269,7 @@ def _package_pip_update_status(
 def _prepend_user_install_bins_to_path() -> None:
     """Make pip --user console scripts visible to dependency probes.
 
-    Docker Cookbook installs vLLM with `python -m pip install --user`, which
+    Docker Model Catalog installs vLLM with `python -m pip install --user`, which
     drops the `vllm` CLI in /app/.local/bin. The running app process does not
     inherit that PATH update, so `shutil.which("vllm")` can report missing even
     after a successful install.
@@ -385,7 +385,7 @@ def _find_line_break(buf):
 EXEC_TIMEOUT = 30  # seconds — shorter than agent's 60s
 STREAM_TIMEOUT = 120  # default for short commands
 MAX_OUTPUT = 200_000  # truncate limit
-TMUX_LOG_DIR = Path(tempfile.gettempdir()) / "odysseus-tmux"
+TMUX_LOG_DIR = Path(tempfile.gettempdir()) / "misti-tmux"
 PTY_UNSUPPORTED_ERROR = "pty_unsupported"
 
 
@@ -604,10 +604,10 @@ async def _generate_tmux(cmd: str, request: Request):
     script_path = TMUX_LOG_DIR / f"{session_id}.sh"
     script_path.write_text(
         f"#!/bin/bash\n"
-        f'ODYSSEUS_USER_SHELL="${{SHELL:-}}"\n'
-        f'if [ -n "$ODYSSEUS_USER_SHELL" ] && [ -x "$ODYSSEUS_USER_SHELL" ]; then\n'
-        f'  ODYSSEUS_USER_PATH="$("$ODYSSEUS_USER_SHELL" -ic \'printf "__ODYSSEUS_PATH__%s\\n" "$PATH"\' 2>/dev/null | sed -n \'s/^__ODYSSEUS_PATH__//p\' | tail -n 1 || true)"\n'
-        f'  if [ -n "$ODYSSEUS_USER_PATH" ]; then export PATH="$ODYSSEUS_USER_PATH:$PATH"; fi\n'
+        f'MISTI_USER_SHELL="${{SHELL:-}}"\n'
+        f'if [ -n "$MISTI_USER_SHELL" ] && [ -x "$MISTI_USER_SHELL" ]; then\n'
+        f'  MISTI_USER_PATH="$("$MISTI_USER_SHELL" -ic \'printf "__MISTI_PATH__%s\\n" "$PATH"\' 2>/dev/null | sed -n \'s/^__MISTI_PATH__//p\' | tail -n 1 || true)"\n'
+        f'  if [ -n "$MISTI_USER_PATH" ]; then export PATH="$MISTI_USER_PATH:$PATH"; fi\n'
         f"fi\n"
         f"{cmd} 2>&1 | tee '{log_path}'\n"
         f"EC=${{PIPESTATUS[0]}}\n"
@@ -715,7 +715,7 @@ async def _generate_win_detached(cmd: str, request: Request):
     that writes output to a log file, and tail that log over SSE. Prefers bash
     (Git Bash) for command-syntax parity; falls back to cmd.exe. There's no
     `tmux attach` equivalent, but the "keeps running if you disconnect" contract
-    holds, which is the point of the feature for long Cookbook downloads."""
+    holds, which is the point of the feature for long Model Catalog downloads."""
     TMUX_LOG_DIR.mkdir(parents=True, exist_ok=True)
     session_id = f"cookbook-{uuid.uuid4().hex[:8]}"
     log_path = TMUX_LOG_DIR / f"{session_id}.log"
@@ -994,11 +994,11 @@ def setup_shell_routes() -> APIRouter:
             {
                 "name": "tmux",
                 "pip": "",
-                "desc": "Required for Linux/Termux Cookbook background downloads and serves",
+                "desc": "Required for Linux/Termux Model Catalog background downloads and serves",
                 "category": "System",
                 "target": "remote",
                 "kind": "system",
-                "install_hint": "Run Cookbook server setup, or install tmux with apt/pacman/dnf/apk/zypper.",
+                "install_hint": "Run Model Catalog server setup, or install tmux with apt/pacman/dnf/apk/zypper.",
             },
             {
                 "name": "docker",
@@ -1082,7 +1082,7 @@ def setup_shell_routes() -> APIRouter:
         ]
 
         # Most packages should not be installed through external means. Hence, set the default of the
-        # install_cmd and update_cmd to None, which indicates that the recommended way to install/update is through the Cookbook # server setup or pip. Only system packages, should have explicit install/update commands provided.
+        # install_cmd and update_cmd to None, which indicates that the recommended way to install/update is through the Model Catalog # server setup or pip. Only system packages, should have explicit install/update commands provided.
         for pkg in packages:
             pkg.setdefault("install_cmd", None)
             pkg.setdefault("update_cmd", None)
@@ -1278,7 +1278,7 @@ def setup_shell_routes() -> APIRouter:
     async def rebuild_engine(request: Request):
         """Clear the cached llama.cpp build so the next serve recompiles.
 
-        Admin only — this removes the Cookbook-managed ``~/bin/llama-server``
+        Admin only — this removes the Model Catalog-managed ``~/bin/llama-server``
         symlink and ``~/llama.cpp/build`` directory, locally or on the selected
         remote server. It installs and downloads nothing; the next llama.cpp
         serve rebuilds from source and picks up CUDA/HIP if a toolchain is now

@@ -1,4 +1,4 @@
-"""Regression guards for same-host Cookbook SSH server profiles (#3337)."""
+"""Regression guards for same-host Model Catalog SSH server profiles (#3337)."""
 
 from pathlib import Path
 

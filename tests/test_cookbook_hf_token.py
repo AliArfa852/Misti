@@ -1,4 +1,4 @@
-"""Cookbook HF token persistence and lookup."""
+"""Model Catalog HF token persistence and lookup."""
 
 import json
 import os
