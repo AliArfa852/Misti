@@ -13,8 +13,8 @@ Defaults work out of the box. Clone the repository, start the app, then finish
 configuration inside **Settings**.
 
 ```bash
-git clone https://github.com/aliarfa852/misti.git
-cd misti
+git clone https://github.com/AliArfa852/Misti.git
+cd Misti
 ```
 
 Follow the platform-specific run instructions in the [README](README.md)
